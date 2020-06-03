@@ -1,0 +1,1 @@
+[GBK编码](https://www.qqxiuzi.cn/zh/hanzi-gbk-bianma.php)
