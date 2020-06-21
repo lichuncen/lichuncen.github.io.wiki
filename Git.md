@@ -10,7 +10,7 @@
 | git diff commitId filepath             | 与某一次提交进行比较                                         |
 | git diff commitID1 commitID2           | 两次 commit 提交间文件对比                                   |
 
-[diff格式](https://www.ruanyifeng.com/blog/2012/08/how_to_read_diff.html): 
+#### [Diff格式](https://www.ruanyifeng.com/blog/2012/08/how_to_read_diff.html): 
 
 由于历史原因，diff有三种格式：
 
@@ -36,6 +36,43 @@ patch 补丁即为根据 `git diff` 生成的文本内容文件，最简单的�
 > $ git cherry-pick <HashA> <HashB>
 > ```
 
-####[贡献](https://zhuanlan.zhihu.com/p/20490947) [Contribution](https://help.github.com/en/github/setting-up-and-managing-your-github-profile/why-are-my-contributions-not-showing-up-on-my-profile)
+#### [Contribution](https://help.github.com/en/github/setting-up-and-managing-your-github-profile/why-are-my-contributions-not-showing-up-on-my-profile) [贡献](https://zhuanlan.zhihu.com/p/20490947)
 
 In a Year & EmailAddress & Individual Repo & Branch(Master/gh-pages)
+
+#### [Branch](https://www.liaoxuefeng.com/wiki/896043488029600/896954848507552)
+
+创建 checkout -b 合并merge 删除branch -d
+
+自动合并，如有冲突需修改后重新提交
+
+master稳定而dev合并，在自己分支开发
+
+保存现场stash恢复现场stash list且apply或pop
+
+将其他分支的代码修改合并到当前分支cherry-pick
+
+克隆项目时默认只有master分支，重建与新建不同
+
+``` shell
+# 本地重建远程dev分支 
+$ git checkout -b dev origin/dev
+```
+
+提交push分支前最好先pull一遍，本地合并解决冲突
+
+``` shell
+# 如果本地pull失败，设置dev和origin/dev的链接
+$ git branch --set-upstream-to=origin/dev dev
+```
+
+rebase用来将本地提交“挪动”位置，将提交历史拉直
+
+[LearningGitBranching](https://learngitbranching.js.org)
+
+#### [Reset](https://www.ibm.com/developerworks/cn/opensource/os-cn-git-and-github-4/index.html) 撤销
+
+- 撤销未保存至暂存区的代码 `git checkout -- filepath`或 `git reset -- hard HEAD` 
+- 撤销已保存至暂存区但是还未提交到代码库的代码 `git reset HEAD`
+- 撤销已提交到本地代码库但还未 push 到远端进行同步的代码 `git reset commit_id` 不需要保留修改则`git reset --hard commit_id`
+- 撤销已提交到远端的代码只能Revert
